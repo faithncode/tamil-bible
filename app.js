@@ -22,7 +22,7 @@
   });
 
   // ---- slow auto-scroll: middle mouse button (or press "A") ----
-  var el=document.getElementById('ascroll'),on=false,mode='',ay=0,my=0,vel=0,last=0,raf=0,kspeed=28;
+  var el=document.getElementById('ascroll'),on=false,mode='',ay=0,my=0,vel=0,last=0,raf=0,kspeed=15,mult=parseFloat(localStorage.getItem('asm'))||1;
   function stop(){if(!on)return;on=false;el.hidden=true;document.body.classList.remove('autoscrolling');cancelAnimationFrame(raf)}
   function start(m,x,y){on=true;mode=m;ay=my=y;vel=0;last=performance.now();
     if(m==='mouse'){el.style.left=x+'px';el.style.top=y+'px';el.hidden=false}
@@ -33,7 +33,7 @@
     var target;
     if(mode==='mouse'){
       var d=my-ay,dz=14,a=Math.max(0,Math.abs(d)-dz);
-      target=Math.sign(d)*Math.pow(a/22,1.5)*22*0.55;   // px/s: gentle near centre, grows with distance
+      target=Math.sign(d)*a*0.3*mult;   // linear: ~14 px/s at a short pull, reading pace   // px/s: gentle near centre, grows with distance
     }else target=kspeed;
     vel+=(target-vel)*Math.min(1,dt*5);              // ease in/out so it never jerks
     window.scrollBy(0,vel*dt);
@@ -52,6 +52,7 @@
     if(e.key==='Escape'){stop();return}
     if(e.target.tagName==='SELECT')return;
     if(e.key==='a'||e.key==='A'){on&&mode==='key'?stop():(stop(),start('key',0,0));return}
+    if(on&&mode==='mouse'&&(e.key==='+'||e.key==='='||e.key==='-')){mult=Math.max(.25,Math.min(4,mult*(e.key==='-'?.8:1.25)));localStorage.setItem('asm',mult);return}
     if(on&&mode==='key'){
       if(e.key==='ArrowDown'||e.key==='+'){kspeed=Math.min(300,kspeed+15);e.preventDefault()}
       else if(e.key==='ArrowUp'||e.key==='-'){kspeed=Math.max(10,kspeed-15);e.preventDefault()}

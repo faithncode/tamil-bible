@@ -2,8 +2,8 @@
 @font-face{font-family:"Mukta Malar";font-weight:400;font-display:swap;src:url(fonts/MuktaMalar-400.woff2) format("woff2")}
 @font-face{font-family:"Mukta Malar";font-weight:600;font-display:swap;src:url(fonts/MuktaMalar-600.woff2) format("woff2")}
 @font-face{font-family:"Mukta Malar";font-weight:700;font-display:swap;src:url(fonts/MuktaMalar-700.woff2) format("woff2")}
-:root{--bg:#000;--fg:#fff;--mute:#a9a9a9;--acc:#d8d8d8;--line:#2a2a2a;--card:#141414;--fs:1.45rem}
-html[data-theme=light]{--bg:#fbf8f1;--fg:#111;--mute:#6f6759;--acc:#4a4439;--line:#e4dccb;--card:#fff}
+:root{--bg:#000;--fg:#fff;--mute:#a9a9a9;--acc:#e5493d;--line:#2a2a2a;--card:#141414;--fs:1.45rem}
+html[data-theme=light]{--bg:#fbf8f1;--fg:#111;--mute:#6f6759;--acc:#a23021;--line:#e4dccb;--card:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Mukta Malar",system-ui,sans-serif;font-weight:400;line-height:1.7}
@@ -51,4 +51,4 @@ body.autoscrolling,body.autoscrolling *{cursor:all-scroll!important}
 @media print{.top,.pn,.chaps,#bookpick{display:none}}
 
 #fs{display:inline-flex;gap:.3rem}#fs button,#theme{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;min-width:2rem;height:2rem;cursor:pointer;font:inherit;font-size:.9rem}#fs button:hover,#theme:hover{border-color:var(--acc)}#theme{border-radius:50%}
-.ctx{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.35rem 1rem;text-align:center;font-weight:700;font-size:1.05rem}.ctx b{color:var(--mute);margin-left:.3rem}
+.ctx{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.35rem 1rem;text-align:center;font-weight:700;font-size:1.05rem}.ctx b{color:var(--acc);margin-left:.3rem}
